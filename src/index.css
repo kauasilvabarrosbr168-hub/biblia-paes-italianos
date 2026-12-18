@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-creme font-sans text-forno antialiased;
+  }
+  h1, h2, h3 { @apply font-display; }
+}
+
+@layer components {
+  .faixa-italia {
+    background: linear-gradient(90deg, #1F7A3A 0 33.33%, #FBF6EE 33.33% 66.66%, #C8362B 66.66% 100%);
+  }
+  .textura-farinha {
+    background-color: #F3E9D8;
+    background-image: radial-gradient(rgba(122, 62, 29, 0.07) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .riscado {
+    position: relative;
+    display: inline-block;
+  }
+  .riscado::after {
+    content: "";
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    top: 52%;
+    height: 2px;
+    background: #C8362B;
+    transform: rotate(-8deg);
+  }
+}
