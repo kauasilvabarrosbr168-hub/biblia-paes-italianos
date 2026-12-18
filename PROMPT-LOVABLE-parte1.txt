@@ -1,0 +1,307 @@
+Quero que você monte uma página de vendas usando EXATAMENTE o código abaixo, sem reescrever a copy, sem mudar textos, cores ou ordem das seções e sem adicionar seções novas.
+
+Instruções:
+1. Crie ou substitua cada arquivo abaixo com o conteúdo exato que está entre as marcações ===== INÍCIO / FIM =====.
+2. Use os componentes shadcn "button" e "accordion" que já existem em src/components/ui. Não os recrie.
+3. A página é só a rota "/". Faça src/App.tsx renderizar a página Index (pode manter os providers e o router que já existem, desde que "/" mostre src/pages/Index.tsx).
+4. No index.html: coloque lang="pt-BR", o título "A Bíblia dos Pães Italianos | +100 receitas em PDF" e adicione no <head> as fontes do Google:
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+5. No tailwind.config.ts, MANTENHA o que já existe (cores do shadcn, borderRadius, plugin tailwindcss-animate) e APENAS ACRESCENTE dentro de theme.extend o que está no bloco "ACRESCENTAR NO tailwind.config.ts".
+6. No src/index.css, MANTENHA as variáveis do shadcn e APENAS ACRESCENTE o bloco "ACRESCENTAR NO src/index.css" no final.
+7. Depois de aplicar, confirme que a página abre sem erro no celular e no computador.
+
+
+===== INÍCIO: src/config/oferta.ts =====
+/**
+ * ============================================================
+ *  CONFIGURAÇÃO DA OFERTA — edite tudo aqui, sem mexer no layout
+ * ============================================================
+ *  Copy montada a partir do funil "RECEITAS PÃO ITALIANO 1" (Leona)
+ *  e dos ângulos marcados como "Testar agora" na planilha de ângulos.
+ */
+
+export const oferta = {
+  nomeProduto: "A Bíblia dos Pães Italianos",
+
+  // Preço do funil que converteu (R$ 12). Para testar a versão de R$ 10,
+  // troque preco para "10" e precoDe para "37", como no fluxo de R$ 10.
+  preco: "12",
+  precoCentavos: "00",
+  precoDe: "47",
+
+  // Para onde TODOS os botões levam: o checkout (Kiwify, Hotmart, Cakto...)
+  // ou o WhatsApp do funil Leona, por ex.: "https://wa.me/55DDDNUMERO?text=Quero%20os%20p%C3%A3es%20italianos"
+  linkCheckout: "#COLOQUE-O-LINK-DO-CHECKOUT-AQUI",
+
+  // Order bump do funil (Macarrão no Pote por +R$ 2). Deixe false se não usar no checkout.
+  mostrarOrderBump: true,
+  orderBump: {
+    titulo: "Macarrão no Pote Italiano",
+    preco: "2",
+    descricao: "No checkout, marque a caixinha e leve também 30 receitas de macarrão no pote.",
+  },
+
+  // Garantia: só deixe true se você realmente devolve o dinheiro em 7 dias
+  // (a plataforma de checkout normalmente já faz isso).
+  mostrarGarantia: true,
+  diasGarantia: 7,
+
+  contatoSuporte: "suporte@seudominio.com.br",
+};
+
+/** Hero */
+export const hero = {
+  selo: "+100 receitas · PDF no celular",
+  titulo: "Pão italiano de verdade, saindo do",
+  tituloDestaque: "seu forno",
+  subtitulo:
+    "Focaccias, pães recheados, regionais, doces e festivos: mais de 100 receitas passo a passo, direto no seu WhatsApp.",
+  bullets: [
+    { emoji: "🥖", texto: "100 receitas em 5 categorias + os sanduíches mais vendidos" },
+    { emoji: "📏", texto: "Ingredientes, medidas, preparo e tempo de forno em cada receita" },
+    { emoji: "🎁", texto: "5 bônus de massas, pizzas e doces liberados junto" },
+    { emoji: "♾️", texto: "Acesso vitalício: é seu pra sempre, sem mensalidade" },
+  ],
+  cta: "QUERO MINHAS RECEITAS",
+};
+
+/** Dores — ângulos 1, 5/9, 14 e 12 da planilha */
+export const dores = {
+  titulo: "Já aconteceu com você?",
+  itens: [
+    { emoji: "😩", texto: "Forno ligado, expectativa na mesa… e o pão sai duro de novo." },
+    { emoji: "🤲", texto: "A massa gruda na mão, você joga mais farinha… e o pão fica pesado." },
+    { emoji: "📱", texto: "Seguiu a receita do vídeo e o pão não cresceu como o da tela." },
+    { emoji: "🗑️", texto: "Jogou fora farinha e fermento num pão que não deu certo." },
+  ],
+  // Ângulo 20 (injustiça) + 9 (paradoxo) + 22 (mecanismo)
+  virada: "Você não é ruim na cozinha.",
+  viradaDestaque: "Só não te contaram o ponto da massa.",
+  explicacao: [
+    "Quanto mais farinha você joga pra massa parar de grudar, mais pesado o pão fica. É o erro que quase todo mundo comete.",
+    "Nos pães italianos, boa parte do trabalho quem faz é o tempo de descanso, e não a força do seu braço. Quando você entende isso, o miolo macio e cheio de furinhos aparece.",
+  ],
+};
+
+/** O produto — ângulo 46 (nova categoria) */
+export const produto = {
+  apresento: "Apresento",
+  descricao:
+    "Não é uma receita solta da internet: é uma coleção inteira de pães italianos organizada no seu celular, pra você abrir na cozinha e seguir o passo a passo.",
+  categorias: [
+    { emoji: "🥖", quantidade: "20 receitas", titulo: "Pães clássicos italianos", cor: "bg-[#E9D3B4]" },
+    { emoji: "🫒", quantidade: "20 receitas", titulo: "Focaccias e pães com azeite e ervas", cor: "bg-[#D9E5C9]" },
+    { emoji: "🧀", quantidade: "20 receitas", titulo: "Pães recheados e salgados", cor: "bg-[#F3D9A4]" },
+    { emoji: "🌾", quantidade: "20 receitas", titulo: "Pães especiais, regionais e com grãos", cor: "bg-[#E6D7C3]" },
+    { emoji: "🍞", quantidade: "20 receitas", titulo: "Pães doces e festivos italianos", cor: "bg-[#F2CFC4]" },
+    { emoji: "🥪", quantidade: "Extra", titulo: "Os sanduíches mais vendidos", cor: "bg-[#EADFCB]" },
+  ],
+};
+
+/** Para quem é — ângulos 49, 51 e 50 (anti-venda) */
+export const paraQuem = {
+  ideal: [
+    "Quem nunca acertou fazer pão e quer começar por massas que perdoam erro",
+    "Quem gosta de receber visita com algo feito em casa",
+    "Quem quer variar o café da manhã e o lanche da família",
+    "Quem quer parar de depender sempre do mesmo pão de padaria",
+  ],
+  naoE: [
+    "Quem não tem paciência de esperar a massa crescer",
+    "Quem procura um curso em vídeo de várias horas (aqui é PDF direto ao ponto)",
+  ],
+};
+
+/** Como funciona — entrega igual ao funil: PDFs no WhatsApp */
+export const passos = [
+  { numero: "1", titulo: "Garanta o seu acesso", texto: "Clique no botão verde e finalize o pagamento único." },
+  { numero: "2", titulo: "Receba no WhatsApp", texto: "Os PDFs chegam no seu celular, um de cada categoria." },
+  { numero: "3", titulo: "Vá pra cozinha", texto: "Escolha a receita, deixe o celular do lado e siga o passo a passo." },
+];
+
+/** Bônus — os 5 do fluxo de R$ 12 */
+export const bonus = [
+  { titulo: "30 Receitas de Doces da Roça", texto: "Doces caseiros de fazenda pra acompanhar o café.", emoji: "🍯", cor: "from-[#C98B3B] to-[#8A5320]" },
+  { titulo: "Guia Completo de Massas Caseiras Italianas", texto: "Massa fresca feita em casa, do jeito italiano.", emoji: "🍝", cor: "from-[#D9A441] to-[#9C6A1A]" },
+  { titulo: "50 Receitas de Lasanhas e Massas Italianas", texto: "Lasanhas e travessas pra almoço de domingo.", emoji: "🧆", cor: "from-[#C8362B] to-[#7E1E17]" },
+  { titulo: "Pizzas Italianas", texto: "Massa, molho e montagem de pizzas clássicas.", emoji: "🍕", cor: "from-[#2E8A47] to-[#16602C]" },
+  { titulo: "Guia dos Erros de Molhos Italianos", texto: "O que faz o molho azedar, talhar ou ficar ralo.", emoji: "🍅", cor: "from-[#B23A2E] to-[#5E1A14]" },
+];
+
+/**
+ * Depoimentos — a seção só aparece quando esta lista tiver itens.
+ * Coloque aqui SÓ depoimentos reais e autorizados (prints do WhatsApp
+ * de clientes). Salve as imagens em /public/imagens/ e use o caminho.
+ * Exemplo:
+ *   { nome: "Nome da cliente", texto: "O que ela escreveu", imagem: "/imagens/depoimento-1.jpg" },
+ */
+export const depoimentos: { nome: string; texto: string; imagem?: string }[] = [];
+
+/** FAQ — objeções do funil (pagamento, entrega, acesso) */
+export const faq = [
+  {
+    pergunta: "Nunca fiz pão na vida. Vou conseguir?",
+    resposta:
+      "Sim. Cada receita traz ingredientes, medidas, modo de preparo e tempo de forno. Uma boa dica é começar pelas focaccias, que são massas mais fáceis e que perdoam erro.",
+  },
+  {
+    pergunta: "Como eu recebo o material?",
+    resposta:
+      "Logo depois da confirmação do pagamento, você recebe os PDFs direto no seu WhatsApp. Se algum arquivo não abrir, mandamos também um link de backup no Google Drive.",
+  },
+  {
+    pergunta: "É mensalidade?",
+    resposta: "Não. É um pagamento único e o material é seu pra sempre, com acesso vitalício.",
+  },
+  {
+    pergunta: "Consigo abrir no celular?",
+    resposta: "Sim. São arquivos em PDF, que abrem no celular, no tablet ou no computador. Você pode até imprimir.",
+  },
+  {
+    pergunta: "Quando eu recebo os 5 bônus?",
+    resposta: "Os bônus são liberados junto com o material principal, logo após o pagamento.",
+  },
+  {
+    pergunta: "E se eu não gostar?",
+    resposta:
+      "Você tem 7 dias de garantia. Se não gostar por qualquer motivo, é só pedir e devolvemos 100% do valor.",
+  },
+];
+
+===== FIM: src/config/oferta.ts =====
+
+===== INÍCIO: src/components/vendas/BotaoCTA.tsx =====
+import { ArrowRight, Lock } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { oferta } from "@/config/oferta";
+import { cn } from "@/lib/utils";
+
+type Props = {
+  texto?: string;
+  className?: string;
+  mostrarPreco?: boolean;
+  pulsar?: boolean;
+};
+
+export const BotaoCTA = ({ texto = "QUERO MINHAS RECEITAS", className, mostrarPreco = true, pulsar = true }: Props) => (
+  <div className={cn("flex w-full flex-col items-center gap-2", className)}>
+    <Button
+      asChild
+      size="lg"
+      className={cn(
+        "h-auto w-full max-w-md whitespace-normal rounded-xl border-b-4 border-manjericao-escuro bg-manjericao px-6 py-4 text-base font-extrabold uppercase tracking-wide text-white shadow-[0_10px_25px_-8px_rgba(31,122,58,0.6)] transition-transform hover:-translate-y-0.5 hover:bg-manjericao sm:text-lg",
+        pulsar && "animate-pulsar",
+      )}
+    >
+      <a href={oferta.linkCheckout}>
+        {texto}
+        <ArrowRight className="!size-5" />
+      </a>
+    </Button>
+    {mostrarPreco && (
+      <p className="flex items-center gap-1.5 text-xs font-medium text-forno/70 sm:text-sm">
+        <Lock className="size-3.5" />
+        Pagamento único de R$ {oferta.preco},{oferta.precoCentavos} · Acesso imediato
+      </p>
+    )}
+  </div>
+);
+
+===== FIM: src/components/vendas/BotaoCTA.tsx =====
+
+===== INÍCIO: src/components/vendas/CapaLivro.tsx =====
+import { cn } from "@/lib/utils";
+
+/** Capa do e-book feita em CSS. Para usar a capa real, troque por <img src="/imagens/capa.png" />. */
+export const CapaLivro = ({ className }: { className?: string }) => (
+  <div className={cn("relative mx-auto w-56 sm:w-64", className)} style={{ perspective: "1200px" }}>
+    <div
+      className="relative aspect-[3/4] rounded-r-lg rounded-l-sm shadow-[18px_22px_40px_-12px_rgba(43,26,18,0.55)]"
+      style={{ transform: "rotateY(-14deg)", transformStyle: "preserve-3d" }}
+    >
+      {/* lombada */}
+      <div className="absolute inset-y-0 left-0 w-3 rounded-l-sm bg-black/25" />
+      <div className="flex h-full flex-col overflow-hidden rounded-r-lg rounded-l-sm bg-gradient-to-br from-[#8B4A22] via-casca to-[#4A2410] p-5 text-creme">
+        <div className="faixa-italia mb-4 h-1.5 w-16 rounded-full" />
+        <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-dourado">+100 receitas</p>
+        <h3 className="mt-2 font-display text-[1.65rem] font-black leading-[1.05] sm:text-3xl">
+          A Bíblia
+          <span className="block text-lg font-bold italic text-dourado sm:text-xl">dos</span>
+          Pães Italianos
+        </h3>
+        <div className="mt-auto flex items-end justify-between">
+          <span className="text-5xl drop-shadow-lg sm:text-6xl">🥖</span>
+          <span className="rounded bg-creme/15 px-2 py-1 text-[9px] font-semibold uppercase tracking-wider">PDF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+===== FIM: src/components/vendas/CapaLivro.tsx =====
+
+
+===== INÍCIO: ACRESCENTAR NO tailwind.config.ts (dentro de theme.extend) =====
+fontFamily: {
+  display: ['"Playfair Display"', "Georgia", "serif"],
+  sans: ['"Inter"', "system-ui", "sans-serif"],
+},
+colors: {
+  creme: "#FBF6EE",
+  farinha: "#F3E9D8",
+  casca: "#7A3E1D",
+  forno: "#2B1A12",
+  tomate: "#C8362B",
+  manjericao: "#1F7A3A",
+  "manjericao-escuro": "#16602C",
+  dourado: "#E2A93B",
+},
+keyframes: {
+  pulsar: { "0%,100%": { transform: "scale(1)" }, "50%": { transform: "scale(1.03)" } },
+},
+animation: {
+  pulsar: "pulsar 2.2s ease-in-out infinite",
+},
+(Se colors, keyframes ou animation já existirem, junte estas chaves às existentes, sem apagar nada.)
+(Em container, use screens: { "2xl": "1100px" } e padding: "1.25rem".)
+===== FIM: ACRESCENTAR NO tailwind.config.ts =====
+
+===== INÍCIO: ACRESCENTAR NO src/index.css =====
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-creme font-sans text-forno antialiased;
+  }
+  h1, h2, h3 { @apply font-display; }
+}
+
+@layer components {
+  .faixa-italia {
+    background: linear-gradient(90deg, #1F7A3A 0 33.33%, #FBF6EE 33.33% 66.66%, #C8362B 66.66% 100%);
+  }
+  .textura-farinha {
+    background-color: #F3E9D8;
+    background-image: radial-gradient(rgba(122, 62, 29, 0.07) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .riscado {
+    position: relative;
+    display: inline-block;
+  }
+  .riscado::after {
+    content: "";
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    top: 52%;
+    height: 2px;
+    background: #C8362B;
+    transform: rotate(-8deg);
+  }
+}
+===== FIM: ACRESCENTAR NO src/index.css =====
+
+
+IMPORTANTE: esta é a PARTE 1 de 2. Aplique tudo acima e espere a PARTE 2, que traz o arquivo src/pages/Index.tsx. Até lá, não crie a página Index por conta própria.
