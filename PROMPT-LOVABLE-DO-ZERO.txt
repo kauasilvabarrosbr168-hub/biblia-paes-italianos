@@ -1,0 +1,163 @@
+Crie do zero uma página de vendas completa, de uma página só, mobile-first, em português do Brasil, para o e-book "A Bíblia dos Pães Italianos" (mais de 100 receitas de pães italianos em PDF, entregues no WhatsApp, por R$ 12 em pagamento único).
+
+A estrutura e o visual devem copiar a página de referência descrita abaixo (https://escolapequenogenio.com.br/robotica/). Você NÃO precisa abrir o link: a descrição completa já está aqui. Troque só o tema (robótica infantil → padaria italiana caseira) e os textos (use os meus, que vêm depois).
+
+=== REFERÊNCIA VISUAL (como é a página de exemplo, de cima para baixo) ===
+R1. Barra fina no topo, largura total, degradê vermelho → laranja → amarelo, texto branco em maiúsculas e negrito, centralizado.
+R2. Hero com fundo creme claro e ilustrações pintadas, suaves e grandes nas laterais (nuvem azul atrás do título, pipa laranja à direita, folhas amarelas à esquerda, casinha e caixa de papelão mais abaixo). Tudo centralizado numa coluna de uns 700px:
+    - uma linha curta em vermelho, fonte arredondada e pesada (Poppins 700), tipo "+300 Projetos de Robótica";
+    - título gigante preto em Poppins 800, 4 a 5 linhas, entrelinha bem apertada;
+    - subtítulo cinza médio em 2 linhas;
+    - grade 2x2 de cards baixos, cada um com uma cor pastel diferente (cinza, rosa, laranja-claro, verde-claro), borda fina da mesma cor um pouco mais escura, ícone/emoji à esquerda e texto em negrito pequeno;
+    - linha minúscula cinza em maiúsculas com 3 itens separados por "•" e um check verde no início;
+    - botão vermelho em formato de pílula, com sombra vermelha difusa, duas linhas brancas centralizadas (linha de cima grande e pesada, linha de baixo menor com o preço e "pagamento único");
+    - card branco semitransparente, largo, com sombra suave e um parágrafo centralizado começando com o emoji 👉;
+    - mockup do produto centralizado (na referência é um vídeo vertical com moldura escura), com uma etiqueta vermelha inclinada no canto superior direito.
+R3. "Esse conteúdo é ideal para:" e "Não é para:" em dois cards lado a lado, brancos semitransparentes sobre um fundo ilustrado de grama verde-clara. Itens com check verde quadrado num lado e X rosa no outro. Títulos em Poppins 800, itens em cinza escuro.
+R4. Faixa verde-clara de largura total, com frases de clientes correndo sem parar da direita para a esquerda: "★★★★★ frase - Nome".
+R5. Título "Veja alguns exemplos de projetos que você vai aprender" e carrossel horizontal de cards com borda clara; cada card é uma ilustração quadrada com uma etiqueta laranja em pílula, letras brancas maiúsculas, sobre a parte de baixo da imagem. Setas redondas brancas ← → embaixo. Fundo com ilustrações (sol, árvore, flor).
+R6. Fundo azul-acinzentado bem claro. Título enorme em maiúsculas, Poppins 900, letras bem juntas: "O QUE SEU FILHO VAI CONSEGUIR FAZER?". Subtítulo cinza. Grade de 3 colunas de cards brancos baixos, cada um com um check roxo dentro de um círculo lilás à esquerda e o nome do item em negrito. Depois o último card em roxo forte com texto branco ("+300 Projetos"). Logo abaixo, alinhado à esquerda e com a largura de um card, um botão verde de 3 linhas em maiúsculas, com borda inferior verde escura (efeito 3D).
+R7. Fundo cinza muito claro. Título "❓ Perguntas Frequentes (FAQ)". Acordeão de 8 perguntas numeradas ("1. ...", "2. ..."), cada uma num card cinza claro com seta para baixo à direita. Depois, um botão verde largo.
+R8. Título em maiúsculas "O QUE OS CLIENTES DIZEM SOBRE..." e carrossel de prints de conversas do WhatsApp em cards com borda rosada, com setas e bolinhas de paginação (a ativa é vermelha e alongada).
+R9. Fundo em degradê suave (rosa-claro → creme → azul-claro) que continua até o fim. Card de garantia com fundo verde-claro e borda verde: selo grande dourado e verde "7 DIAS GARANTIA TOTAL" no centro, e embaixo duas frases curtas em negrito centralizadas ("Se por qualquer motivo... é só pedir o reembolso." e "Simples assim.").
+R10. Faixa amarela forte, larga, com sombra, texto preto Poppins 800 em maiúsculas: "ADQUIRINDO O GUIA HOJE, VOCÊ LEVA 9 BÔNUS DE PRESENTE:". Subtítulo em maiúsculas "O QUE COMPLETA SEU GUIA". Depois, cards GRANDES de largura total, um embaixo do outro, cada um com uma cor sólida e forte (verde, azul, roxo, azul-petróleo, laranja-claro): emoji 🎁 no topo, "Bônus 1" grande, título do bônus em negrito, descrição de 2 linhas e um mockup 3D de livro grande embaixo, tudo centralizado.
+R11. Título "E AINDA LEVA JUNTO" e cards brancos menores em 2 colunas: mockup do livro em cima, "Bônus 6" pequeno e o título em negrito.
+R12. Caixa vermelha grande com borda vermelha escura e sombra: "OFERTA ESPECIAL DE LANÇAMENTO:", "De R$99" riscado + "por apenas", preço gigante em amarelo ("R$10,00!"), caixa amarela com borda amarela mais forte dizendo "Você está economizando R$90,00, ou seja, 90% de desconto para garantir o Guia completo" (o "90% de desconto" em vermelho e maior), e um botão verde largo com borda verde escura.
+R13. Rodapé cinza claro com "Suporte e Atendimento", e-mail, horário de atendimento e prazo de resposta, em texto pequeno centralizado.
+Todos os botões de compra levam para o mesmo checkout. Na minha página são 4 botões de compra: hero, seção 6, depois do FAQ e caixa de preço.
+=== FIM DA REFERÊNCIA ===
+
+REGRAS IMPORTANTES
+- Use EXATAMENTE os textos que estão entre aspas neste prompt. Não reescreva, não resuma, não invente frases novas.
+- Não invente depoimentos, nomes de clientes, números de vendas, prazos ("somente hoje") ou contadores regressivos.
+- Todos os botões de compra levam para o mesmo link, guardado numa constante LINK_CHECKOUT = "#COLOQUE-O-LINK-DO-CHECKOUT-AQUI".
+- Coloque todos os textos, preços e caminhos de imagem num arquivo só, src/config/oferta.ts, para eu editar depois sem mexer no layout.
+- Mobile-first: a maior parte do tráfego vem do Facebook no celular. Tudo em uma coluna no celular, sem rolagem lateral, botões com pelo menos 48px de altura.
+
+DESIGN
+- Fontes do Google: "Poppins" (600, 700, 800, 900) para títulos e botões; "Inter" (400 a 800) para textos.
+- Títulos grandes, pesados (Poppins 800), com entrelinha apertada.
+- Cores:
+  - Fundo principal creme: #FDF3E1
+  - Texto: #1B1B1F
+  - Vermelho (destaques e botão do topo): #E5322D
+  - Verde dos botões de compra: #16A34A, com borda inferior mais escura #0F6B30 (efeito de botão 3D)
+  - Amarelo da faixa de bônus e do preço: #FACC15 e #FDE047
+  - Roxo dos checks da lista: #9333EA
+- Decoração do fundo no hero: ilustrações suaves em estilo pintura/aquarela de ramos de trigo, um raminho de oliveira e um tomate, nas laterais e com pouca opacidade, como as nuvens, pipa e casinha da referência. Nada de emojis gigantes no fundo.
+- Cantos arredondados, sombras suaves, bastante espaço entre as seções.
+
+IMAGENS (gere com o gerador de imagens e salve em public/imagens/)
+Atenção: todo texto escrito dentro das imagens deve estar em português correto, com acentos certos ("Pães", "Italianos", "Bíblia"). Se não conseguir escrever o texto sem erro, gere a capa sem texto.
+1. capa.png: mockup 3D de e-book em pé, capa marrom-escura e dourada com o título "A Bíblia dos Pães Italianos", foto de focaccia e pão italiano dourados na capa e uma faixa verde-branca-vermelha. Fundo transparente. Sem moldura em volta.
+2. Seis fotos quadradas, realistas e apetitosas, em mesa de madeira de cozinha caseira com luz natural, sem texto na imagem: exemplo-focaccia.jpg, exemplo-ciabatta.jpg, exemplo-pao-recheado.jpg, exemplo-grissini.jpg, exemplo-panettone.jpg, exemplo-pao-graos.jpg.
+3. Cinco mockups 3D de e-book, um para cada bônus, com o título do bônus na capa e a comida do tema: bonus-1.png (doces da roça: doce de leite, goiabada, compotas), bonus-2.png (massa fresca caseira), bonus-3.png (lasanha), bonus-4.png (pizza), bonus-5.png (molho de tomate italiano).
+4. extra-1.png: mockup de e-book "Sanduíches Mais Vendidos". extra-2.png: celular mostrando PDFs recebidos numa conversa de WhatsApp.
+5. selo-garantia.png: selo redondo dourado e verde escrito "7 DIAS" e "GARANTIA TOTAL", com pães italianos ao redor, fundo transparente.
+
+SEÇÕES, NESTA ORDEM
+
+1) BARRA DO TOPO
+Faixa fina, largura total, fundo em degradê da esquerda para a direita: vermelho #E5322D → laranja #F06A2B → amarelo #F7B733. Texto branco, centralizado, em maiúsculas, Poppins 700:
+"OFERTA ESPECIAL · R$ 12 COM 5 BÔNUS DE PRESENTE"
+
+2) HERO (centralizado, largura máxima de uns 700px)
+- Linha acima do título, vermelha, Poppins 700, grande: "+100 Receitas de Pães Italianos"
+- Título principal, enorme, preto, Poppins 800: "Pão italiano de verdade, saindo do seu forno!"
+- Subtítulo cinza, Inter 600: "Receitas passo a passo em PDF, direto no seu WhatsApp, para você fazer em casa com ingredientes fáceis de encontrar."
+- Grade 2x2 (1 coluna no celular) de cards com emoji à esquerda, cada card com uma cor clara de fundo e borda suave:
+  - cinza claro: "🥖 +100 receitas passo a passo em PDF"
+  - rosa claro: "👩‍🍳 Sem experiência: explicado do zero"
+  - laranja claro: "🏠 Sem batedeira cara: tigela, forno e mão na massa"
+  - verde claro: "🎁 +5 bônus de presente: massas, pizzas e doces"
+- Linha pequena em maiúsculas, cinza, separada por pontos, com um check verde no início: "ACESSO IMEDIATO • CONTEÚDO VITALÍCIO • ENTREGA NO WHATSAPP"
+- Botão vermelho #E5322D em formato de pílula, com sombra vermelha, duas linhas de texto branco:
+  linha 1 (grande, Poppins 800): "QUERO ACESSAR AGORA"
+  linha 2 (menor): "R$12 - pagamento único"
+- Card branco semitransparente com sombra, texto centralizado: "👉 Acesso imediato a +100 receitas de pães italianos em PDF, com passo a passo simples, para você acertar o ponto da massa e encher a casa de cheiro de pão."
+- A imagem capa.png centralizada, sem moldura, com sombra projetada, e uma etiqueta vermelha inclinada no canto superior direito: "+100 RECEITAS".
+
+3) PARA QUEM É
+Fundo em degradê do creme para um verde bem claro (#EAF1D6). Dois cards lado a lado (empilhados no celular), brancos semitransparentes:
+- Título: "Esse conteúdo é ideal para:" com checks verdes:
+  "Quem nunca acertou fazer pão e quer começar do jeito certo"
+  "Quem gosta de receber visita com algo feito em casa"
+  "Quem quer variar o café da manhã e o lanche da família"
+  "Quem quer parar de depender sempre do pão de padaria"
+- Título: "Não é para:" com X rosa-avermelhado:
+  "Quem não tem paciência de esperar a massa crescer"
+  "Quem não quer colocar a mão na massa"
+
+4) FAIXA DE DEPOIMENTOS (deixe pronta, mas ESCONDIDA)
+Faixa verde-clara de largura total com frases correndo da direita para a esquerda (★★★★★ frase - nome). Ela só aparece quando a lista "faixaDepoimentos" no oferta.ts tiver itens. Deixe a lista vazia. Eu vou colocar só depoimentos reais.
+
+5) CARROSSEL DE EXEMPLOS
+Título centralizado, Poppins 800: "Veja alguns exemplos de pães que você vai aprender"
+Carrossel horizontal com rolagem por arrasto (snap), mostrando 2 cards no computador e 1,3 no celular, com botões de seta ← → redondos e brancos embaixo. Cada card: borda branca, foto quadrada e, sobre a parte de baixo da foto, uma etiqueta em pílula laranja (degradê #FF9A1F → #F06A00, borda amarela clara) com o nome em branco e maiúsculas:
+"FOCACCIA", "CIABATTA", "PÃO RECHEADO", "GRISSINI", "PANETTONE", "PÃO COM GRÃOS" (use as 6 fotos de exemplo nesta ordem).
+
+6) O QUE VOCÊ VAI CONSEGUIR FAZER
+Fundo azul-acinzentado bem claro (#EEF4F7).
+- Título, Poppins 900, maiúsculas: "O QUE VOCÊ VAI CONSEGUIR FAZER?"
+- Subtítulo cinza: "Pães de padaria italiana, feitos na sua cozinha, como:"
+- Grade de 3 colunas (1 no celular) de cards brancos, cada um com um check roxo dentro de um círculo lilás à esquerda e o nome em negrito:
+  "Pães Clássicos Italianos", "Focaccias com Azeite e Ervas", "Pães Recheados e Salgados", "Pães Regionais e com Grãos", "Pães Doces e Festivos", "Sanduíches Mais Vendidos", "Focaccia de Alecrim", "Ciabatta Caseira", "Pão Italiano de Casca Crocante", "Grissini Crocante", "Pão Recheado de Queijo", "Panettone Caseiro", "Pão de Azeitona", "Pão Integral com Grãos", "Rosca Doce Italiana"
+- Depois, um card roxo #9333EA com texto branco: "+100 Receitas"
+- Logo abaixo, botão verde de compra (largura do card no computador, largura total no celular): "QUERO COMEÇAR AGORA POR APENAS R$ 12"
+
+7) PERGUNTAS FREQUENTES
+Fundo cinza bem claro (#F6F6F6). Título: um "?" rosa seguido de "Perguntas Frequentes (FAQ)". Acordeão com perguntas numeradas, cada uma num card cinza claro, abrindo uma por vez:
+1. "Nunca fiz pão. Vou conseguir?" → "Sim. Cada receita traz ingredientes, medidas, modo de preparo e tempo de forno, explicados de um jeito simples. Comece pelas focaccias, que são massas que perdoam erro."
+2. "Preciso de batedeira ou equipamento caro?" → "Não. Uma tigela, uma assadeira e o forno da sua casa já resolvem."
+3. "Como recebo o material após o pagamento?" → "Você recebe os PDFs direto no seu WhatsApp. Se algum arquivo não abrir, mandamos também um link de backup no Google Drive."
+4. "O acesso é imediato?" → "Sim. Assim que o pagamento é confirmado, o material é enviado."
+5. "Preciso fazer todas as receitas em ordem?" → "Não. Escolha a receita que der vontade e faça no seu tempo."
+6. "Posso abrir no celular ou no computador?" → "Sim. São arquivos em PDF: abrem no celular, no tablet e no computador, e dá pra imprimir."
+7. "É mensalidade?" → "Não. É pagamento único e o acesso é vitalício."
+8. "Existe risco?" → "Nenhum. Você tem 7 dias de garantia: se não gostar, é só pedir o reembolso."
+Abaixo, botão verde largo: "QUERO A BÍBLIA DOS PÃES ITALIANOS"
+
+8) PRINTS DE CLIENTES (deixe pronto, mas ESCONDIDO)
+Título em maiúsculas: "O QUE AS CLIENTES DIZEM SOBRE A BÍBLIA DOS PÃES ITALIANOS" e carrossel de prints do WhatsApp com bordas rosadas. Só aparece quando a lista "printsClientes" no oferta.ts tiver itens. Deixe vazia.
+
+9) GARANTIA
+Fundo da área: degradê suave de rosa-claro para creme e azul-claro. Card com fundo verde-claro (#D7E3C8) e borda verde (#4CAF50). No centro, a imagem selo-garantia.png. Abaixo, em negrito:
+"Se por qualquer motivo você achar que as receitas não valeram a pena, é só pedir o reembolso."
+"Simples assim."
+
+10) BÔNUS
+- Faixa amarela #FACC15, largura do conteúdo, texto preto, Poppins 800, maiúsculas: "GARANTINDO HOJE, VOCÊ LEVA 5 BÔNUS DE PRESENTE:"
+- Subtítulo em maiúsculas: "O QUE COMPLETA SUA BÍBLIA DOS PÃES"
+- 5 cards grandes, um embaixo do outro, cada um com uma cor sólida de fundo, conteúdo centralizado: emoji 🎁, "Bônus N" (grande), título do bônus, descrição e a imagem do mockup do bônus embaixo.
+  - Bônus 1, fundo verde #3A7D3F, texto branco: "30 Receitas de Doces da Roça" / "Doces caseiros de fazenda, pra servir junto com o pão quentinho no café."
+  - Bônus 2, fundo azul #2563EB, texto branco: "Guia Completo de Massas Caseiras Italianas" / "Massa fresca feita em casa, do jeito italiano, com farinha, ovos e as mãos."
+  - Bônus 3, fundo roxo #9333EA, texto branco: "50 Receitas de Lasanhas e Massas Italianas" / "Lasanhas e travessas pra almoço de domingo e pra reunir a família."
+  - Bônus 4, fundo azul-petróleo #0077A8, texto branco: "Pizzas Italianas" / "Massa, molho e montagem de pizzas clássicas, assadas no forno de casa."
+  - Bônus 5, fundo laranja-claro #FDBA74, texto preto: "Guia dos Erros de Molhos Italianos" / "O que faz o molho azedar, talhar ou ficar ralo, e como acertar."
+
+11) E AINDA LEVA JUNTO
+Título em maiúsculas: "E AINDA LEVA JUNTO". Dois cards brancos menores, lado a lado (empilhados no celular), com a imagem em cima, um rótulo pequeno e o título em negrito:
+- extra-1.png, "Extra 1", "Receitas dos Sanduíches Mais Vendidos"
+- extra-2.png, "Extra 2", "Acesso Vitalício pelo WhatsApp"
+
+12) CAIXA DE PREÇO
+Caixa vermelha #DC2626 com borda vermelha mais escura e sombra, texto branco centralizado:
+- "OFERTA ESPECIAL:"
+- "De R$47" riscado, seguido de "por apenas"
+- Preço enorme em amarelo #FDE047, Poppins 900: "R$12,00!"
+- Caixa amarela #FDE047 com borda #FACC15, texto preto Poppins 800: "Você está economizando R$35,00, ou seja, 74% de desconto para garantir a Bíblia completa" (com "74% de desconto" em vermelho e maior)
+- Botão verde grande, com borda verde escura: "QUERO ACESSAR A BÍBLIA DOS PÃES ITALIANOS POR APENAS R$ 12"
+
+13) RODAPÉ DE SUPORTE
+Fundo cinza bem claro, texto centralizado e pequeno:
+"Suporte e Atendimento"
+"suporte@seudominio.com.br"
+"Atendimento de segunda a sexta-feira das 9h às 18h"
+"Mensagens respondidas em até 1 dia útil. Conte com a gente!"
+
+DETALHES FINAIS
+- Título da aba: "A Bíblia dos Pães Italianos | +100 receitas em PDF" e lang="pt-BR".
+- Descrição para SEO: "Mais de 100 receitas de pães italianos passo a passo, em PDF, direto no seu celular. Focaccias, pães recheados, doces e festivos. Pagamento único."
+- Botões com leve elevação ao passar o mouse.
+- Respeite prefers-reduced-motion (sem animação para quem desativou).
+- No fim, confira a página em largura de celular (390px) e de computador, verifique que nenhum texto foi alterado e me diga quais imagens você gerou.
