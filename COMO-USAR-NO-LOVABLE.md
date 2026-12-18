@@ -23,12 +23,11 @@ Projeto em React + Vite + TypeScript + Tailwind + shadcn/ui, o mesmo padrão que
 2. Conecte o projeto ao GitHub (botão **GitHub → Connect**). O Lovable cria um repositório.
 3. Clone esse repositório no seu PC e copie para dentro dele estes arquivos deste projeto:
    - `src/config/oferta.ts`
-   - `src/components/vendas/BotaoCTA.tsx`
    - `src/components/vendas/CapaLivro.tsx`
    - `src/pages/Index.tsx` (substitui o do Lovable)
    - `src/index.css` (substitui, ou junte o bloco `@layer components`)
    - `tailwind.config.ts` (substitui, ou junte as cores, fontes e animações)
-   - no `index.html`, as 3 linhas de fontes do Google (Inter + Playfair Display), o `<title>` e o `lang="pt-BR"`
+   - no `index.html`, as 3 linhas de fontes do Google (Inter + Poppins), o `<title>` e o `lang="pt-BR"`
 4. **Não** copie `src/components/ui/`: o Lovable já tem o `button` e o `accordion` do shadcn.
 5. Faça commit e push. O Lovable puxa sozinho e a página aparece.
 
@@ -61,21 +60,25 @@ npm run dev
 
 Abre em http://localhost:8080.
 
-## 4. Ordem das seções (modelo da página de referência)
+## 4. Ordem das seções (igual à página de referência)
 
-1. Barra superior (entrega no WhatsApp + acesso vitalício)
-2. Hero: promessa, capa, 4 benefícios, preço ancorado (R$ 47 → R$ 12) e botão
-3. Dores ("Já aconteceu com você?") + virada ("Você não é ruim na cozinha...")
-4. Apresentação do produto: as 6 categorias + botão
-5. É pra você / Não é pra você
-6. Depoimentos (só aparece quando houver depoimentos reais)
-7. 5 bônus
-8. Como funciona (3 passos)
-9. Bloco da oferta: tudo o que recebe, preço, botão e dica do order bump
-10. Garantia de 7 dias
-11. Perguntas frequentes
-12. Fechamento ("Imagina a casa cheirando a pão e azeite...") + botão
-13. Botão fixo no rodapé do celular
+1. Barra do topo em degradê vermelho → laranja
+2. Hero: linha vermelha "+100 Receitas", título grande, 4 cards coloridos, linha de entrega, botão vermelho arredondado, card de descrição e capa
+3. "Esse conteúdo é ideal para" / "Não é para"
+4. Faixa de depoimentos correndo (só aparece com depoimentos reais)
+5. Carrossel "Veja alguns exemplos de pães que você vai aprender"
+6. "O QUE VOCÊ VAI CONSEGUIR FAZER?": grade com check roxo, card roxo "+100 Receitas" e botão verde
+7. Perguntas Frequentes numeradas + botão verde
+8. Carrossel de prints do WhatsApp (só aparece com prints reais)
+9. Garantia de 7 dias com selo
+10. Faixa amarela dos bônus + 5 bônus em cards grandes coloridos
+11. "E ainda leva junto"
+12. Caixa vermelha de preço (De R$ 47 por R$ 12, faixa amarela da economia, botão verde)
+13. Suporte e atendimento
+
+## Imagens
+
+O PASSO 2 do PROMPT-LOVABLE.txt pede para o Lovable gerar as imagens (capa, fotos dos pães, capas dos bônus e selo) e preencher os caminhos em `src/config/oferta.ts`. Enquanto uma imagem não existir, a página mostra um desenho provisório.
 
 ## 5. De onde veio a copy
 

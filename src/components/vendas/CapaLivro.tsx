@@ -12,7 +12,7 @@ export const CapaLivro = ({ className }: { className?: string }) => (
       <div className="flex h-full flex-col overflow-hidden rounded-r-lg rounded-l-sm bg-gradient-to-br from-[#8B4A22] via-casca to-[#4A2410] p-5 text-creme">
         <div className="faixa-italia mb-4 h-1.5 w-16 rounded-full" />
         <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-dourado">+100 receitas</p>
-        <h3 className="mt-2 font-display text-[1.65rem] font-black leading-[1.05] sm:text-3xl">
+        <h3 className="mt-2 font-poppins text-[1.65rem] font-black leading-[1.05] sm:text-3xl">
           A Bíblia
           <span className="block text-lg font-bold italic text-dourado sm:text-xl">dos</span>
           Pães Italianos
